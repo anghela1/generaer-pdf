@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hoja de Mantenimiento</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+ <style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 30px;
+    background: #f5f3e7; /* Beige suave */
+    color: #333;
+  }
+
+  .container {
+    background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  img {
+    max-width: 200px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    color: #00d4ff;
+    margin-bottom: 30px;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .col-label {
+    width: 200px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .col-input input {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    background-color: #111827;
+    color: #ffffff;
+    box-shadow: 0 0 0 1px #444;
+    transition: all 0.3s ease;
+  }
+
+  .col-input input:focus {
+    outline: none;
+    box-shadow: 0 0 10px #00d4ff, 0 0 5px #00d4ff;
+    border: 1px solid #00d4ff;
+    background-color: #1f2937;
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 8px;
+    display: block;
+    color: #00d4ff;
+  }
+
+  textarea {
+    width: 100%;
+    height: 150px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    resize: vertical;
+    background-color: #111827;
+    color: #ffffff;
+    box-shadow: 0 0 0 1px #444;
+    transition: all 0.3s ease;
+  }
+
+  textarea:focus {
+    outline: none;
+    box-shadow: 0 0 10px #00d4ff, 0 0 5px #00d4ff;
+    border: 1px solid #00d4ff;
+    background-color: #1f2937;
+  }
+
+  .button {
+    background: linear-gradient(135deg, #00b4d8, #0077b6);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 10px 8px 0 0;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  .button:hover {
+    background: linear-gradient(135deg, #0077b6, #00d4ff);
+    transform: translateY(-2px);
+  }
+
+  .button-oval {
+    border-radius: 20px;
+    padding: 10px 20px;
+    min-width: 100px;
+  }
+
+  .button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .button.selected {
+    background: #48cae4 !important;
+    color: #000;
+  }
+
+  .button-bar {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  #fecha-btn {
+    background: #00d4ff;
+    color: #000;
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: default;
+    float: right;
+    border: none;
+    box-shadow: 0 0 8px #00d4ff;
+  }
+
+  @media (max-width: 768px) {
+    .row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .col-label {
+      width: 100%;
+      margin-bottom: 5px;
+    }
+
+    .col-input {
+      width: 100%;
+    }
+
+    #fecha-btn {
+      float: none;
+      margin-bottom: 20px;
+    }
+  }
+</style>
+
+</head>
+<body>
+  <div class="container">
+    <img src="images/innova.png" alt="Logo de Innova">
+    <h1>Hoja de Mantenimiento</h1>
+
+    <div style="text-align: right; margin-bottom: 20px;">
+      <button class="button" id="fecha-btn">01/09/2025</button>
+    </div>
+
+    <div class="row">
+      <div class="col-label">Número de ticket</div>
+      <div class="col-input"><input type="text" id="ticket" /></div>
+    </div>
+
+    <div>
+      <div class="row">
+        <div class="col-label">Nombre de usuario</div>
+        <div class="col-input"><input type="text" id="usuario" /></div>
+      </div>
+      <div class="row">
+        <div class="col-label">Departamento</div>
+        <div class="col-input"><input type="text" id="departamento" /></div>
+      </div>
+      <div class="row">
+        <div class="col-label">Puesto</div>
+        <div class="col-input"><input type="text" id="puesto" /></div>
+      </div>
+      <div class="row">
+        <div class="col-label">Hostname</div>
+        <div class="col-input"><input type="text" id="hostname" /></div>
+      </div>
+      <div class="row">
+        <div class="col-label">Marca</div>
+        <div class="col-input"><input type="text" id="marca" /></div>
+      </div>
+      <div class="row">
+        <div class="col-label">Modelo</div>
+        <div class="col-input"><input type="text" id="modelo" /></div>
+      </div>
+      <div class="row">
+        <div class="col-label">Técnico encargado</div>
+        <div class="col-input"><input type="text" id="tecnico" /></div>
+      </div>
+      <div class="row">
+        <div class="col-label">Especificaciones</div>
+        <div class="col-input"><input type="text" id="especificaciones" /></div>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px;">
+      <label>Tipo de Mantenimiento</label>
+      <div class="button-group" id="tipo-mantenimiento">
+        <button class="button button-oval" data-value="correctivo">Correctivo</button>
+        <button class="button button-oval" data-value="preventivo">Preventivo</button>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px;">
+      <label>Se realizó cambio de alguna pieza</label>
+      <div class="button-group" id="cambio-pieza">
+        <button class="button button-oval" data-value="si">Sí</button>
+        <button class="button button-oval" data-value="no">No</button>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px;">
+      <label>Observaciones</label>
+      <textarea id="observaciones"></textarea>
+    </div>
+
+    <div style="margin-top: 30px; text-align: center;">
+      <button class="button" id="generar-pdf">Generar PDF</button>
+      <button class="button" id="generar-nuevo">Generar nuevo</button>
+    </div>
+
+  </div>
+
+  <script>
+    function setupButtonGroup(groupId) {
+      const group = document.getElementById(groupId);
+      const buttons = group.querySelectorAll('button');
+
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          buttons.forEach(btn => btn.classList.remove('selected'));
+          button.classList.add('selected');
+        });
+      });
+    }
+
+    setupButtonGroup('tipo-mantenimiento');
+    setupButtonGroup('cambio-pieza');
+
+    function formatoFechaActual() {
+      const hoy = new Date();
+      const dia = String(hoy.getDate()).padStart(2, '0');
+      const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+      const año = hoy.getFullYear();
+      return `${dia}/${mes}/${año}`;
+    }
+
+    document.getElementById('fecha-btn').textContent = formatoFechaActual();
+
+    document.getElementById('generar-pdf').addEventListener('click', () => {
+      const usuario = document.getElementById('usuario').value;
+      const departamento = document.getElementById('departamento').value;
+      const puesto = document.getElementById('puesto').value;
+      const hostname = document.getElementById('hostname').value;
+      const marca = document.getElementById('marca').value;
+      const modelo = document.getElementById('modelo').value;
+      const tecnico = document.getElementById('tecnico').value;  
+      const especificaciones = document.getElementById('especificaciones').value;
+      const observaciones = document.getElementById('observaciones').value;
+      const ticket = document.getElementById('ticket').value || 'No asignado';
+
+      const tipoMantenimiento = document.querySelector('#tipo-mantenimiento .button.selected')?.textContent || 'No seleccionado';
+      const cambioPieza = document.querySelector('#cambio-pieza .button.selected')?.textContent || 'No seleccionado';
+
+      const fechaBtn = document.getElementById('fecha-btn').textContent || new Date().toLocaleDateString();
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      doc.setFillColor(0, 0, 0);
+      doc.rect(0, 0, doc.internal.pageSize.getWidth(), doc.internal.pageSize.getHeight(), 'F');
+      doc.setTextColor(255, 255, 255);
+
+      const pageWidth = doc.internal.pageSize.getWidth();
+
+      doc.setFont("times", "bold");
+      doc.setFontSize(12);
+      const logoUrl = 'images/innova.png'; 
+      doc.addImage(logoUrl, 'PNG', 10, 10, 40, 15);  
+
+      doc.text(fechaBtn, pageWidth - 10, 15, { align: "right" });
+      doc.text("Número de Ticket: " + ticket, pageWidth - 10, 25, { align: "right" });
+
+      doc.setFontSize(20);
+      doc.text("Hoja de Mantenimiento", pageWidth / 2, 35, { align: "center" });
+
+      const lineHeight = 10;
+      const leftX = 20;
+      const rightX = pageWidth - 20;
+      let y = 70;
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.text("Nombre de usuario:", leftX, y);
+      doc.text("Departamento:", leftX, y + lineHeight);
+      doc.text("Puesto:", leftX, y + 2 * lineHeight);
+      doc.text("Hostname:", leftX, y + 3 * lineHeight);
+      doc.text("Marca:", leftX, y + 4 * lineHeight);
+      doc.text("Modelo:", leftX, y + 5 * lineHeight);
+      doc.text("Técnico encargado:", leftX, y + 6 * lineHeight);
+      doc.text("Especificaciones:", leftX, y + 7 * lineHeight);
+
+      const rightY = y;
+      doc.setFont("courier", "bold");
+      doc.setFontSize(14);
+      doc.text("Tipo de Mantenimiento:", rightX, rightY, { align: "right" });
+      doc.text("Cambio de pieza:", rightX, rightY + lineHeight + 2, { align: "right" });
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(14);
+      doc.text(tipoMantenimiento, rightX - 2, rightY + 6, { align: "right" });
+      doc.text(cambioPieza, rightX - 2, rightY + lineHeight + 8, { align: "right" });
+
+      const observY = y + 8 * lineHeight + 15;
+      const observWidth = pageWidth - 40;
+      
+      doc.setFont("helvetica", "normal");
+      doc.text(usuario || "-", leftX + 55, y);
+      doc.text(departamento || "-", leftX + 55, y + lineHeight);
+      doc.text(puesto || "-", leftX + 55, y + 2 * lineHeight);
+      doc.text(hostname || "-", leftX + 55, y + 3 * lineHeight);
+      doc.text(marca || "-", leftX + 55, y + 4 * lineHeight);
+      doc.text(modelo || "-", leftX + 55, y + 5 * lineHeight);
+      doc.text(tecnico || "-", leftX + 55, y + 6 * lineHeight);
+
+      const especificacionesY = y + 7 * lineHeight;
+      const especificacionesWidth = pageWidth - 40;
+      const especificacionesHeight = 10;
+      doc.setFillColor(255, 255, 255);
+      doc.setDrawColor(0, 0, 0);
+      doc.rect(leftX, especificacionesY - 3, especificacionesWidth, especificacionesHeight);
+      const especificacionesLines = doc.splitTextToSize(especificaciones || "-", 90);
+      doc.text(especificacionesLines, leftX + 5, especificacionesY + 10);
+
+      const observacionesY = especificacionesY + especificacionesHeight + 30;
+      const observacionesWidth = pageWidth - 40;
+      doc.setFillColor(255, 255, 255);
+      doc.setDrawColor(0, 0, 0);
+      doc.rect(leftX, observacionesY - 3, observacionesWidth, 30);
+
+      doc.setFont("helvetica", "bold");
+      doc.text("Observaciones:", leftX, observacionesY - 10);
+
+      doc.setFont("helvetica", "normal");
+      const observLines = doc.splitTextToSize(observaciones || "-", observacionesWidth);
+      doc.text(observLines, leftX + 5, observacionesY);
+      
+      doc.save("hoja_mantenimiento.pdf");
+    });
+
+    document.getElementById('generar-nuevo').addEventListener('click', () => {
+      document.getElementById('ticket').value = '';
+      document.getElementById('usuario').value = '';
+      document.getElementById('departamento').value = '';
+      document.getElementById('puesto').value = '';
+      document.getElementById('hostname').value = '';
+      document.getElementById('marca').value = '';
+      document.getElementById('modelo').value = '';
+      document.getElementById('tecnico').value = '';
+      document.getElementById('especificaciones').value = '';
+      document.getElementById('observaciones').value = '';
+      document.querySelectorAll('.button.selected').forEach(button => button.classList.remove('selected'));
+    });
+  </script>
+</body>
+</html>
